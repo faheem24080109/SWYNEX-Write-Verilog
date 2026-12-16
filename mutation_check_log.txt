@@ -1,0 +1,4 @@
+FAIL T16  reset=1 enable=1 a=1 b=1 expected=0 observed=1
+FAIL V03_reset_and_en  reset=1 enable=1 a=1 b=1 expected=0 observed=1
+=== SUMMARY: 17 passed, 2 failed ===
+SOME TESTS FAILED

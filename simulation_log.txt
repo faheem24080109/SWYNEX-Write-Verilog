@@ -1,0 +1,25 @@
+=== Part 1: practice-data.csv (16 rows) ===
+PASS T01  reset=0 enable=0 a=0 b=0 expected=0 observed=0
+PASS T02  reset=0 enable=0 a=0 b=1 expected=0 observed=0
+PASS T03  reset=0 enable=0 a=1 b=0 expected=0 observed=0
+PASS T04  reset=0 enable=0 a=1 b=1 expected=0 observed=0
+PASS T05  reset=0 enable=1 a=0 b=0 expected=0 observed=0
+PASS T06  reset=0 enable=1 a=0 b=1 expected=0 observed=0
+PASS T07  reset=0 enable=1 a=1 b=0 expected=0 observed=0
+PASS T08  reset=0 enable=1 a=1 b=1 expected=1 observed=1
+PASS T09  reset=1 enable=0 a=0 b=0 expected=0 observed=0
+PASS T10  reset=1 enable=0 a=0 b=1 expected=0 observed=0
+PASS T11  reset=1 enable=0 a=1 b=0 expected=0 observed=0
+PASS T12  reset=1 enable=0 a=1 b=1 expected=0 observed=0
+PASS T13  reset=1 enable=1 a=0 b=0 expected=0 observed=0
+PASS T14  reset=1 enable=1 a=0 b=1 expected=0 observed=0
+PASS T15  reset=1 enable=1 a=1 b=0 expected=0 observed=0
+PASS T16  reset=1 enable=1 a=1 b=1 expected=0 observed=0
+Rows replayed from CSV: 16
+=== Part 2: validation cases ===
+PASS V01_normal  reset=0 enable=1 a=1 b=1 expected=1 observed=1
+PASS V02_missing_a  reset=0 enable=1 a=x b=1 expected=x observed=x
+PASS V03_reset_and_en  reset=1 enable=1 a=1 b=1 expected=0 observed=0
+=== SUMMARY: 19 passed, 0 failed ===
+ALL TESTS PASSED
+tb/tb_simple_controller.v:88: $finish called at 206000 (1ps)
