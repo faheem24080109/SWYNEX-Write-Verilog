@@ -1,6 +1,6 @@
 test_id,test_case,expected,observed,pass_fail,evidence
-T01,Normal input,y=1 for reset=0 enable=1 a=1 b=1,y=1,PASS,sim/simulation_log.txt line "PASS V01_normal" (also practice row T08)
-T02,Missing or empty input,y=x (unknown input_a must propagate; not silently replaced by 0 or 1),y=x,PASS,sim/simulation_log.txt line "PASS V02_missing_a"
-T03,Constraint violation,y=0 (reset and enable asserted together; reset has priority),y=0,PASS,sim/simulation_log.txt line "PASS V03_reset_and_en" (also practice row T16)
-T04,Full practice-data.csv (16 rows) replayed,y matches expected_output in all 16 rows,16 of 16 matched,PASS,sim/simulation_log.txt lines PASS T01 to PASS T16
-T05,Negative check: testbench catches a broken design (reset priority removed on a copy),testbench reports FAIL,FAIL reported for T16 and V03,PASS,sim/mutation_check_log.txt
+T01,Normal input,y=1 for reset=0 enable=1 a=1 b=1,y=1,PASS,simulation_log.txt line "PASS V01_normal" (also practice row T08)
+T02,Missing or empty input,y=x (unknown input_a must propagate; not silently replaced by 0 or 1),y=x,PASS,simulation_log.txt line "PASS V02_missing_a"
+T03,Constraint violation,y=0 (reset and enable asserted together; reset has priority),y=0,PASS,simulation_log.txt line "PASS V03_reset_and_en" (also practice row T16)
+T04,Full practice-data.csv (16 rows) replayed,y matches expected_output in all 16 rows,16 of 16 matched,PASS,simulation_log.txt lines PASS T01 to PASS T16
+T05,Negative check: testbench catches a broken design (reset priority removed on a copy),testbench reports FAIL,FAIL reported for T16 and V03,PASS,mutation_check_log.txt
