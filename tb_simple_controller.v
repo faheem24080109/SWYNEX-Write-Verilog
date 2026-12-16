@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------------
 // tb_simple_controller.v  - self-checking testbench (simulation only, not synthesizable)
 //
-// Part 1: replays all 16 rows of data/practice-data.csv and compares y with
+// Part 1: replays all 16 rows of practice-data.csv and compares y with
 //         expected_output. Each row is applied, one clock edge is given, then y is checked.
 // Part 2: three extra labelled synthetic cases required by the task:
 //         V01 normal input, V02 missing input (X), V03 constraint violation.
@@ -54,9 +54,9 @@ module tb_simple_controller;
 
         // ---------------- Part 1: practice-data.csv ----------------
         $display("=== Part 1: practice-data.csv (16 rows) ===");
-        fd = $fopen("data/practice-data.csv", "r");
+        fd = $fopen("practice-data.csv", "r");
         if (fd == 0) begin
-            $display("ERROR: cannot open data/practice-data.csv (run from repo root)");
+            $display("ERROR: cannot open practice-data.csv (run from the folder containing all files)");
             $finish;
         end
         rc = $fgets(header, fd);          // skip header row
