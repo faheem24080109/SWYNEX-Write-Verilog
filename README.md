@@ -1,12 +1,12 @@
 # SWYNEX Task 02 - Write Verilog
 
 Simulated digital controller (synthetic practice project, not a real client engagement).
-All data in this repository is synthetic and supplied by the task (`data/practice-data.csv`).
+All data in this repository is synthetic and supplied by the task (`practice-data.csv`).
 No passwords, keys, personal data or confidential files are included.
 
 ## What the module does
 
-`src/simple_controller.v` is a small synthesizable module with a registered output and a synchronous, active-high reset.
+`simple_controller.v` is a small synthesizable module with a registered output and a synchronous, active-high reset.
 
 | reset | enable | input_a | input_b | y (after next clock edge) |
 |-------|--------|---------|---------|---------------------------|
@@ -17,45 +17,47 @@ No passwords, keys, personal data or confidential files are included.
 
 This truth table was derived from all 16 rows of `practice-data.csv`: `expected_output` is 1 only in row T08.
 
-## Repository layout
+## Files in this repository
 
-| Path | Purpose |
+| File | Purpose |
 |------|---------|
-| `src/simple_controller.v` | Verilog source (deliverable) |
-| `tb/tb_simple_controller.v` | Self-checking testbench |
-| `data/practice-data.csv` | Original supplied input (unchanged copy) |
-| `data/data-dictionary.csv` | Original supplied field descriptions (unchanged copy) |
-| `data/validation-template.csv` | Original blank template (unchanged copy) |
-| `data/validation-completed.csv` | Filled validation record |
-| `sim/simulation_log.txt` | Raw simulator output (evidence) |
-| `sim/mutation_check_log.txt` | Evidence that the testbench detects a broken design |
-| `sim/synthesis_log.txt` | Yosys synthesis report |
+| `simple_controller.v` | Verilog source (deliverable) |
+| `tb_simple_controller.v` | Self-checking testbench |
+| `practice-data.csv` | Original supplied input (unchanged copy) |
+| `data-dictionary.csv` | Original supplied field descriptions (unchanged copy) |
+| `validation-template.csv` | Original blank template (unchanged copy) |
+| `validation-completed.csv` | Filled validation record |
+| `simulation_log.txt` | Raw simulator output (evidence) |
+| `mutation_check_log.txt` | Evidence that the testbench detects a broken design |
+| `synthesis_log.txt` | Yosys synthesis report |
 
 ## Workflow (original input to output)
 
-1. `data/practice-data.csv` (16 rows) is read directly by the testbench, so the supplied data is the test source.
+1. `practice-data.csv` (16 rows) is read directly by the testbench, so the supplied data is the test source.
 2. Each row is applied to the module, one clock edge is given, and `y` is compared with `expected_output`.
 3. Three extra labelled synthetic cases (normal, missing input, constraint violation) are run.
-4. Results are printed as PASS/FAIL lines and copied into `data/validation-completed.csv`.
+4. Results are printed as PASS/FAIL lines and copied into `validation-completed.csv`.
 
 ## How to reproduce
 
 Tools used: Icarus Verilog 12.0 (simulation) and Yosys 0.33 (synthesis check) on Ubuntu 24.04.
 
+Put all the files in one folder, open a terminal there and run:
+
 ```
-iverilog -g2012 -o sim/tb.vvp src/simple_controller.v tb/tb_simple_controller.v
-vvp sim/tb.vvp
-yosys -p "read_verilog src/simple_controller.v; synth -top simple_controller; stat"
+iverilog -g2012 -o tb.vvp simple_controller.v tb_simple_controller.v
+vvp tb.vvp
+yosys -p "read_verilog simple_controller.v; synth -top simple_controller; stat"
 ```
 
-Run these from the repository root, because the testbench opens `data/practice-data.csv` by relative path.
+The testbench opens `practice-data.csv` from the current folder, so run the commands in the folder that contains it.
 
 ## Results
 
 - 16 of 16 practice rows matched `expected_output`.
-- 3 of 3 extra validation cases passed (19 checks in total, 0 failures).
-- Negative check: with reset priority removed from a copy of the design, the testbench reported 2 failures (T16, V03), so the tests can fail.
-- Yosys synthesized the module to 3 cells: one AND, one inverted-OR gate and one flip-flop with synchronous reset. No errors.
+- 3 of 3 extra validation cases passed (19 checks in total, 0 failures). See `simulation_log.txt`.
+- Negative check: with reset priority removed from a copy of the design, the testbench reported 2 failures (T16, V03), so the tests can fail. See `mutation_check_log.txt`.
+- Yosys synthesized the module to 3 cells: one AND, one inverted-OR gate and one flip-flop with synchronous reset. No errors. See `synthesis_log.txt`.
 
 ## Assumptions and decisions
 
